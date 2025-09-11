@@ -65,4 +65,29 @@ docker rmi <image-name>
 * ```docker images``` se usa para listar las imágenes que tienes descargadas localmente en tu máquina.
  - docker images
 * ```docker rmi ``` (remove image) se usa para eliminar una imagen. Solo puedes eliminar una imagen si no hay contenedores que la estén usando.
- - docker rmi ubuntu
+ - ```docker rmi ubuntu```
+
+ # instruciones principales de un dockerfile
+ | Instrucción             | Definición                                                | Ejemplo                    |
+| ----------------------------------- | --------------------------------------------------------- | -------------------------- |
+| **FROM**                 | Define la imagen base.                                    | `FROM python:3.11-slim`    |
+| **WORKDIR**              | Establece el directorio de trabajo dentro del contenedor. | `WORKDIR /app`             |
+| **COPY**                 | Copia archivos desde tu máquina al contenedor.            | `COPY . .`                 |
+| **RUN**                  | Ejecuta comandos en la construcción de la imagen.         | `RUN pip install flask`    |
+| **EXPOSE**               | Expone un puerto que usará el contenedor.                 | `EXPOSE 5000`              |
+| **CMD**                  | Define el comando por defecto al ejecutar el contenedor.  | `CMD ["python", "app.py"]` |
+| **ENTRYPOINT**           | Similar a `CMD`, pero fija un comando principal.          | `ENTRYPOINT ["python"]`    |
+| **ENV**                  | Define variables de entorno.                              | `ENV DEBUG=true`           |
+| **ARG**                  | Define variables en tiempo de build.                      | `ARG VERSION=1.0`          |
+| **.dockerignore** (archivo externo) | Excluye archivos al copiar al contenedor.      | `.venv/, node_modules/`    |
+
+* docker build -t mi_app_flask . --> construccion
+* docker run -p 5000:5000 mi_app_flask --> ejecuccion
+
+## En resumen:
+- Dockerfile = receta para construir imágenes.
+- Consta de instrucciones declarativas (FROM, RUN, COPY, CMD, etc).
+- Permite automatizar el despliegue y garantizar que tu app siempre se construya igual.
+
+
+
